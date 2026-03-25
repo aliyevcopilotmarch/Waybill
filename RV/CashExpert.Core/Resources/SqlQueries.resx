@@ -1,0 +1,415 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="GenerateDatabase" xml:space="preserve">
+    <value>CREATE TABLE [dbo].[Customers](
+	[ID] [int] NOT NULL,
+	[FullName] [nvarchar](150) NOT NULL,
+	[Phone] [varchar](50) NULL,
+	[Other] [nvarchar](500) NULL,
+	[InitialBonusScore] [decimal](17, 4) NULL,
+	[BonusCardNumber] [varchar](50) NULL,
+	[DiscountPercent] [decimal](5, 2) NULL,
+	[MinAmountForBonus] [decimal](9, 2) NULL,
+	[DiscountCalculationPattern] [varchar](100) NULL,
+ CONSTRAINT [PK_Customers] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[DiscountForAmount]    Script Date: 5/18/2018 5:34:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[DiscountForAmount](
+	[Amount] [decimal](7, 2) NOT NULL,
+	[DiscountPercent] [decimal](5, 2) NOT NULL,
+	[ApplyOnlyCustomers] [bit] NOT NULL,
+ CONSTRAINT [PK_DiscountForAmount] PRIMARY KEY CLUSTERED 
+(
+	[Amount] ASC,
+	[DiscountPercent] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Employees]    Script Date: 5/18/2018 5:34:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Employees](
+	[ID] [int] NOT NULL,
+	[Name] [nvarchar](250) NULL,
+	[Barcode] [varchar](50) NULL,
+ CONSTRAINT [PK_Emplooyes] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY],
+ CONSTRAINT [UC_EmployeesBarcode] UNIQUE NONCLUSTERED 
+(
+	[Barcode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[InvoiceDetails]    Script Date: 5/18/2018 5:34:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[InvoiceDetails](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[InvoiceID] [int] NOT NULL,
+	[Barcode] [varchar](50) NOT NULL,
+	[OriginalPrice] [decimal](7, 2) NOT NULL,
+	[SoldPrice] [decimal](7, 2) NOT NULL,
+	[Quantity] [decimal](10, 3) NOT NULL,
+	[Amount] [decimal](10, 2) NOT NULL,
+	[Deleted] [bit] NOT NULL,
+	[IsGift] [bit] NOT NULL,
+	[ScanDate] [datetime] NOT NULL,
+	[TotalDiscountPercent] [decimal](5, 2) NOT NULL,
+	[TotalDiscountAmount] [decimal](7, 2) NOT NULL,
+	[ProductSerializedJson] [nvarchar](max) NOT NULL,
+ CONSTRAINT [PK_InvoiceDetails] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Invoices]    Script Date: 5/18/2018 5:34:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Invoices](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[CreationDate] [datetime] NOT NULL,
+	[Type] [int] NOT NULL,
+	[UserID] [int] NOT NULL,
+	[Cancelled] [bit] NOT NULL,
+	[Suspended] [bit] NOT NULL,
+	[AmountWithoutDiscount] [decimal](10, 2) NOT NULL,
+	[FinalAmount] [decimal](10, 2) NOT NULL,
+	[ManualDiscountPercent] [decimal](5, 2) NULL,
+	[DiscountForAmount] [decimal](5, 2) NULL,
+	[CustomerDiscount] [decimal](5, 2) NULL,
+	[CustomerID] [int] NULL,
+	[PaidedAmount] [decimal](10, 2) NULL,
+	[CashlessPaidedAmount] [decimal](10,2)NULL,                              [Exported] [bit] NOT NULL,
+	[Barcode] [varchar](50) NOT NULL,
+	[PrintCount] [int] NOT NULL,
+	[CustomerInitialBonus] [decimal](15, 4) NULL,
+	[CustomerBonus] [decimal](15, 4) NULL,
+	[EmqTicketNumber] [varchar](25) NULL,
+	[EmqKnkNumber] [varchar](25) NULL,
+	[CashMachineID] [int] NOT NULL,
+	[TicketCaption] [nvarchar](50) NULL,
+	[EmployeeID] [int] NULL,
+	[UserSerializedJson] [nvarchar](max) NULL,
+	[CustomerSerializedJson] [nvarchar](max) NULL,
+	[EmployeeSerializedJson] [nvarchar](max) NULL,
+	[ConfigurationSerializedJson] [nvarchar](max) NULL,
+ CONSTRAINT [PK_Invoices] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Products]    Script Date: 5/18/2018 5:34:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Products](
+	[ID] [int] NOT NULL,
+	[Name] [nvarchar](250) NOT NULL,
+	[Barcode] [varchar](50) NOT NULL,
+	[Price] [decimal](7, 2) NOT NULL,
+	[EmqDepartment] [smallint] NULL,
+	[AllowDiscount] [bit] NULL,
+	[DiscountPercent] [decimal](5, 2) NOT NULL,
+	[DiscountOnlyCustomers] [bit] NOT NULL,
+	[MinAmountForBonus] [decimal](15, 2) NOT NULL,
+ CONSTRAINT [PK_Goods] PRIMARY KEY CLUSTERED 
+(
+	[Barcode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Settings]    Script Date: 5/18/2018 5:34:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Settings](
+	[WeightGoodPrefixes] [varchar](150) NOT NULL,
+	[CountGoodPrefixes] [varchar](150) NOT NULL,
+	[BonusCoefficient] [decimal](7, 2) NOT NULL,
+	[DatabaseUpdated] [bit] NOT NULL,
+	[IntegralBonus] [bit] NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ShortcutGroups]    Script Date: 5/18/2018 5:34:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ShortcutGroups](
+	[ID] [int] NOT NULL,
+	[Name] [nvarchar](150) NOT NULL,
+	[DisplayOrder] [int] NULL,
+ CONSTRAINT [PK_ShortcutGroups] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ShortcutItems]    Script Date: 5/18/2018 5:34:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ShortcutItems](
+	[Barcode] [varchar](50) NOT NULL,
+	[KeyChar] [char](1) NOT NULL,
+	[GroupID] [int] NOT NULL,
+ CONSTRAINT [PK_ShortcutItems] PRIMARY KEY CLUSTERED 
+(
+	[KeyChar] ASC,
+	[GroupID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY],
+ CONSTRAINT [UC_BarcodeShortcutsBarcode] UNIQUE NONCLUSTERED 
+(
+	[Barcode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[UserPermissions]    Script Date: 5/18/2018 5:34:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[UserPermissions](
+	[Invoice] [int] NOT NULL,
+	[UserID] [int] NOT NULL,
+	[CanCreate] [bit] NOT NULL,
+	[CanCancel] [bit] NOT NULL,
+	[CanSuspend] [bit] NOT NULL,
+	[CanApplyManualDiscount] [bit] NOT NULL,
+	[CanDecreaseQuantity] [bit] NOT NULL,
+	[CanChangePrice] [bit] NOT NULL,
+	[CanGiftRow] [bit] NOT NULL,
+	[CanAcceptDiscountCard] [bit] NOT NULL,
+	[CanAddWeightProduct] [bit] NOT NULL,
+	[CanAddCountProduct] [bit] NOT NULL,
+ CONSTRAINT [PK_UserPermissions_1] PRIMARY KEY CLUSTERED 
+(
+	[Invoice] ASC,
+	[UserID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Users]    Script Date: 5/18/2018 5:34:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[ID] [int] NOT NULL,
+	[FullName] [nvarchar](250) NOT NULL,
+	[Username] [nvarchar](50) NOT NULL,
+	[Password] [nvarchar](50) NOT NULL,
+	[Barcode] [varchar](50) NULL,
+	[MagneticID] [varchar](50) NULL,
+	[IsAdministrator] [bit] NOT NULL,
+	[Session] [int] NOT NULL,
+ CONSTRAINT [PK_Users] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY],
+ CONSTRAINT [UC_UserBarcode] UNIQUE NONCLUSTERED 
+(
+	[Username] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY],
+ CONSTRAINT [UC_Username] UNIQUE NONCLUSTERED 
+(
+	[Username] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [UC_InvoiceBarcode]    Script Date: 5/18/2018 5:34:51 PM ******/
+CREATE UNIQUE NONCLUSTERED INDEX [UC_InvoiceBarcode] ON [dbo].[Invoices]
+(
+	[Barcode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[Invoices] ADD  CONSTRAINT [DF_Invoices_Cancelled]  DEFAULT ((0)) FOR [Cancelled]
+GO
+ALTER TABLE [dbo].[Invoices] ADD  CONSTRAINT [DF_Invoices_Suspended]  DEFAULT ((0)) FOR [Suspended]
+GO
+ALTER TABLE [dbo].[Invoices] ADD  CONSTRAINT [DF_Invoices_Exported]  DEFAULT ((0)) FOR [Exported]
+GO
+ALTER TABLE [dbo].[Invoices] ADD  CONSTRAINT [DF_Invoices_PrintCount]  DEFAULT ((0)) FOR [PrintCount]
+GO
+ALTER TABLE [dbo].[Products] ADD  CONSTRAINT [DF_Goods_AllowDiscount]  DEFAULT ((1)) FOR [AllowDiscount]
+GO
+ALTER TABLE [dbo].[Products] ADD  CONSTRAINT [DF_Products_DiscountPercent]  DEFAULT ((0)) FOR [DiscountPercent]
+GO
+ALTER TABLE [dbo].[Products] ADD  CONSTRAINT [DF_Goods_DiscountOnlyCustomers]  DEFAULT ((1)) FOR [DiscountOnlyCustomers]
+GO
+ALTER TABLE [dbo].[Products] ADD  CONSTRAINT [DF_Products_MinAmountForBonus]  DEFAULT ((0)) FOR [MinAmountForBonus]
+GO
+ALTER TABLE [dbo].[Settings] ADD  CONSTRAINT [DF_Settings_IntegralBonus]  DEFAULT ((0)) FOR [IntegralBonus]
+GO
+ALTER TABLE [dbo].[UserPermissions] ADD  CONSTRAINT [DF_UserPermissions_CanAddWeightBarcode]  DEFAULT ((0)) FOR [CanAddWeightProduct]
+GO
+ALTER TABLE [dbo].[UserPermissions] ADD  CONSTRAINT [DF_UserPermissions_CanAddCountProduct]  DEFAULT ((0)) FOR [CanAddCountProduct]
+GO
+ALTER TABLE [dbo].[Users] ADD  CONSTRAINT [DF_Users_IsAdministrator]  DEFAULT ((0)) FOR [IsAdministrator]
+GO
+ALTER TABLE [dbo].[Users] ADD  CONSTRAINT [DF_Users_Session]  DEFAULT ((1)) FOR [Session]
+GO
+ALTER TABLE [dbo].[InvoiceDetails]  WITH CHECK ADD  CONSTRAINT [FK_InvoiceDetails_Invoices] FOREIGN KEY([InvoiceID])
+REFERENCES [dbo].[Invoices] ([ID])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[InvoiceDetails] CHECK CONSTRAINT [FK_InvoiceDetails_Invoices]
+GO
+ALTER TABLE [dbo].[ShortcutItems]  WITH CHECK ADD  CONSTRAINT [FK_ShortcutItems_Products] FOREIGN KEY([Barcode])
+REFERENCES [dbo].[Products] ([Barcode])
+GO
+ALTER TABLE [dbo].[ShortcutItems] CHECK CONSTRAINT [FK_ShortcutItems_Products]
+GO
+ALTER TABLE [dbo].[ShortcutItems]  WITH CHECK ADD  CONSTRAINT [FK_ShortcutItems_ShortcutGroups] FOREIGN KEY([GroupID])
+REFERENCES [dbo].[ShortcutGroups] ([ID])
+GO
+ALTER TABLE [dbo].[ShortcutItems] CHECK CONSTRAINT [FK_ShortcutItems_ShortcutGroups]
+GO
+ALTER TABLE [dbo].[UserPermissions]  WITH NOCHECK ADD  CONSTRAINT [FK_UserPermissions_Users] FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([ID])
+ON UPDATE CASCADE
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[UserPermissions] CHECK CONSTRAINT [FK_UserPermissions_Users]</value>
+  </data>
+</root>

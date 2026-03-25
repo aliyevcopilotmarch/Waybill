@@ -1,0 +1,337 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="CashExpertModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Logs">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LogDate" Type="datetime" Nullable="false" />
+          <Property Name="LogType" Type="int" Nullable="false" />
+          <Property Name="ComputerName" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="CashMachineID" Type="int" Nullable="false" />
+          <Property Name="LoggedUserName" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Message" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'CashExpert.dbo.DetailsView' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="DetailsView">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="InvoiceID" />
+            <PropertyRef Name="Barcode" />
+            <PropertyRef Name="OriginalPrice" />
+            <PropertyRef Name="SoldPrice" />
+            <PropertyRef Name="Quantity" />
+            <PropertyRef Name="Amount" />
+            <PropertyRef Name="Deleted" />
+            <PropertyRef Name="IsGift" />
+            <PropertyRef Name="ScanDate" />
+            <PropertyRef Name="TotalDiscountPercent" />
+            <PropertyRef Name="TotalDiscountAmount" />
+          </Key>
+          <Property Name="InvoiceDate" Type="datetime" />
+          <Property Name="InvoiceName" Type="nvarchar" MaxLength="8" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="150" />
+          <Property Name="UserFullName" Type="nvarchar" MaxLength="150" />
+          <Property Name="InvoiceCancelled" Type="bit" />
+          <Property Name="InvoiceExported" Type="bit" />
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="InvoiceID" Type="int" Nullable="false" />
+          <Property Name="GoodName" Type="nvarchar" MaxLength="250" />
+          <Property Name="Barcode" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="OriginalPrice" Type="decimal" Precision="7" Scale="2" Nullable="false" />
+          <Property Name="SoldPrice" Type="decimal" Precision="7" Scale="2" Nullable="false" />
+          <Property Name="Quantity" Type="decimal" Precision="10" Scale="3" Nullable="false" />
+          <Property Name="Amount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Deleted" Type="bit" Nullable="false" />
+          <Property Name="IsGift" Type="bit" Nullable="false" />
+          <Property Name="ScanDate" Type="datetime" Nullable="false" />
+          <Property Name="TotalDiscountPercent" Type="decimal" Precision="5" Scale="2" Nullable="false" />
+          <Property Name="TotalDiscountAmount" Type="decimal" Precision="7" Scale="2" Nullable="false" />
+          <Property Name="ProductSerializedJson" Type="nvarchar(max)" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'CashExpert.dbo.InvoicesView' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="InvoicesView">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="CreationDate" />
+            <PropertyRef Name="UserFullName" />
+            <PropertyRef Name="UserID" />
+            <PropertyRef Name="Cancelled" />
+            <PropertyRef Name="Suspended" />
+            <PropertyRef Name="AmountWithoutDiscount" />
+            <PropertyRef Name="FinalAmount" />
+            <PropertyRef Name="Exported" />
+            <PropertyRef Name="Barcode" />
+            <PropertyRef Name="CashMachineID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CreationDate" Type="datetime" Nullable="false" />
+          <Property Name="InvoiceName" Type="nvarchar" MaxLength="8" />
+          <Property Name="UserFullName" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="Cancelled" Type="bit" Nullable="false" />
+          <Property Name="Suspended" Type="bit" Nullable="false" />
+          <Property Name="AmountWithoutDiscount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="FinalAmount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="ManualDiscountPercent" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="DiscountForAmount" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="CustomerDiscount" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="150" />
+          <Property Name="CustomerID" Type="int" />
+          <Property Name="PaidedAmount" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="Exported" Type="bit" Nullable="false" />
+          <Property Name="Barcode" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CustomerInitialBonus" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="CustomerBonus" Type="decimal" Precision="15" Scale="4" />
+          <Property Name="CashMachineID" Type="int" Nullable="false" />
+          <Property Name="TotalIncome" Type="decimal" Precision="12" Scale="2" />
+        </EntityType>
+        <EntityContainer Name="CashExpertModelStoreContainer">
+          <EntitySet Name="Logs" EntityType="Self.Logs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DetailsView" EntityType="Self.DetailsView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [DetailsView].[InvoiceDate] AS [InvoiceDate], 
+    [DetailsView].[InvoiceName] AS [InvoiceName], 
+    [DetailsView].[CustomerName] AS [CustomerName], 
+    [DetailsView].[UserFullName] AS [UserFullName], 
+    [DetailsView].[InvoiceCancelled] AS [InvoiceCancelled], 
+    [DetailsView].[InvoiceExported] AS [InvoiceExported], 
+    [DetailsView].[ID] AS [ID], 
+    [DetailsView].[InvoiceID] AS [InvoiceID], 
+    [DetailsView].[GoodName] AS [GoodName], 
+    [DetailsView].[Barcode] AS [Barcode], 
+    [DetailsView].[OriginalPrice] AS [OriginalPrice], 
+    [DetailsView].[SoldPrice] AS [SoldPrice], 
+    [DetailsView].[Quantity] AS [Quantity], 
+    [DetailsView].[Amount] AS [Amount], 
+    [DetailsView].[Deleted] AS [Deleted], 
+    [DetailsView].[IsGift] AS [IsGift], 
+    [DetailsView].[ScanDate] AS [ScanDate], 
+    [DetailsView].[TotalDiscountPercent] AS [TotalDiscountPercent], 
+    [DetailsView].[TotalDiscountAmount] AS [TotalDiscountAmount], 
+    [DetailsView].[ProductSerializedJson] AS [ProductSerializedJson]
+    FROM [dbo].[DetailsView] AS [DetailsView]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="InvoicesView" EntityType="Self.InvoicesView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [InvoicesView].[ID] AS [ID], 
+    [InvoicesView].[CreationDate] AS [CreationDate], 
+    [InvoicesView].[InvoiceName] AS [InvoiceName], 
+    [InvoicesView].[UserFullName] AS [UserFullName], 
+    [InvoicesView].[UserID] AS [UserID], 
+    [InvoicesView].[Cancelled] AS [Cancelled], 
+    [InvoicesView].[Suspended] AS [Suspended], 
+    [InvoicesView].[AmountWithoutDiscount] AS [AmountWithoutDiscount], 
+    [InvoicesView].[FinalAmount] AS [FinalAmount], 
+    [InvoicesView].[ManualDiscountPercent] AS [ManualDiscountPercent], 
+    [InvoicesView].[DiscountForAmount] AS [DiscountForAmount], 
+    [InvoicesView].[CustomerDiscount] AS [CustomerDiscount], 
+    [InvoicesView].[CustomerName] AS [CustomerName], 
+    [InvoicesView].[CustomerID] AS [CustomerID], 
+    [InvoicesView].[PaidedAmount] AS [PaidedAmount], 
+    [InvoicesView].[Exported] AS [Exported], 
+    [InvoicesView].[Barcode] AS [Barcode], 
+    [InvoicesView].[CustomerInitialBonus] AS [CustomerInitialBonus], 
+    [InvoicesView].[CustomerBonus] AS [CustomerBonus], 
+    [InvoicesView].[CashMachineID] AS [CashMachineID], 
+    [InvoicesView].[TotalIncome] AS [TotalIncome]
+    FROM [dbo].[InvoicesView] AS [InvoicesView]</DefiningQuery>
+          </EntitySet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="CashExpertModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Log">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LogDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="LogType" Type="Int32" Nullable="false" />
+          <Property Name="ComputerName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CashMachineID" Type="Int32" Nullable="false" />
+          <Property Name="LoggedUserName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DetailsView">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="InvoiceID" />
+            <PropertyRef Name="Barcode" />
+            <PropertyRef Name="OriginalPrice" />
+            <PropertyRef Name="SoldPrice" />
+            <PropertyRef Name="Quantity" />
+            <PropertyRef Name="Amount" />
+            <PropertyRef Name="Deleted" />
+            <PropertyRef Name="IsGift" />
+            <PropertyRef Name="ScanDate" />
+            <PropertyRef Name="TotalDiscountPercent" />
+            <PropertyRef Name="TotalDiscountAmount" />
+          </Key>
+          <Property Name="InvoiceDate" Type="DateTime" Precision="3" />
+          <Property Name="InvoiceName" Type="String" MaxLength="8" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="UserFullName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="InvoiceCancelled" Type="Boolean" />
+          <Property Name="InvoiceExported" Type="Boolean" />
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="InvoiceID" Type="Int32" Nullable="false" />
+          <Property Name="GoodName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Barcode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="OriginalPrice" Type="Decimal" Precision="7" Scale="2" Nullable="false" />
+          <Property Name="SoldPrice" Type="Decimal" Precision="7" Scale="2" Nullable="false" />
+          <Property Name="Quantity" Type="Decimal" Precision="10" Scale="3" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Deleted" Type="Boolean" Nullable="false" />
+          <Property Name="IsGift" Type="Boolean" Nullable="false" />
+          <Property Name="ScanDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="TotalDiscountPercent" Type="Decimal" Precision="5" Scale="2" Nullable="false" />
+          <Property Name="TotalDiscountAmount" Type="Decimal" Precision="7" Scale="2" Nullable="false" />
+          <Property Name="ProductSerializedJson" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="InvoicesView">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="CreationDate" />
+            <PropertyRef Name="UserFullName" />
+            <PropertyRef Name="UserID" />
+            <PropertyRef Name="Cancelled" />
+            <PropertyRef Name="Suspended" />
+            <PropertyRef Name="AmountWithoutDiscount" />
+            <PropertyRef Name="FinalAmount" />
+            <PropertyRef Name="Exported" />
+            <PropertyRef Name="Barcode" />
+            <PropertyRef Name="CashMachineID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InvoiceName" Type="String" MaxLength="8" FixedLength="false" Unicode="true" />
+          <Property Name="UserFullName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="Cancelled" Type="Boolean" Nullable="false" />
+          <Property Name="Suspended" Type="Boolean" Nullable="false" />
+          <Property Name="AmountWithoutDiscount" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="FinalAmount" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="ManualDiscountPercent" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="DiscountForAmount" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="CustomerDiscount" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="CustomerName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerID" Type="Int32" />
+          <Property Name="PaidedAmount" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="Exported" Type="Boolean" Nullable="false" />
+          <Property Name="Barcode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CustomerInitialBonus" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="CustomerBonus" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="CashMachineID" Type="Int32" Nullable="false" />
+          <Property Name="TotalIncome" Type="Decimal" Precision="12" Scale="2" />
+        </EntityType>
+        <EntityContainer Name="Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Logs" EntityType="Self.Log" />
+          <EntitySet Name="DetailsViews" EntityType="Self.DetailsView" />
+          <EntitySet Name="InvoicesViews" EntityType="Self.InvoicesView" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="CashExpertModelStoreContainer" CdmEntityContainer="Entities">
+          <EntitySetMapping Name="Logs">
+            <EntityTypeMapping TypeName="CashExpertModel.Log">
+              <MappingFragment StoreEntitySet="Logs">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="LogDate" ColumnName="LogDate" />
+                <ScalarProperty Name="LogType" ColumnName="LogType" />
+                <ScalarProperty Name="ComputerName" ColumnName="ComputerName" />
+                <ScalarProperty Name="CashMachineID" ColumnName="CashMachineID" />
+                <ScalarProperty Name="LoggedUserName" ColumnName="LoggedUserName" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DetailsViews">
+            <EntityTypeMapping TypeName="CashExpertModel.DetailsView">
+              <MappingFragment StoreEntitySet="DetailsView">
+                <ScalarProperty Name="InvoiceDate" ColumnName="InvoiceDate" />
+                <ScalarProperty Name="InvoiceName" ColumnName="InvoiceName" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="UserFullName" ColumnName="UserFullName" />
+                <ScalarProperty Name="InvoiceCancelled" ColumnName="InvoiceCancelled" />
+                <ScalarProperty Name="InvoiceExported" ColumnName="InvoiceExported" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="InvoiceID" ColumnName="InvoiceID" />
+                <ScalarProperty Name="GoodName" ColumnName="GoodName" />
+                <ScalarProperty Name="Barcode" ColumnName="Barcode" />
+                <ScalarProperty Name="OriginalPrice" ColumnName="OriginalPrice" />
+                <ScalarProperty Name="SoldPrice" ColumnName="SoldPrice" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="Deleted" ColumnName="Deleted" />
+                <ScalarProperty Name="IsGift" ColumnName="IsGift" />
+                <ScalarProperty Name="ScanDate" ColumnName="ScanDate" />
+                <ScalarProperty Name="TotalDiscountPercent" ColumnName="TotalDiscountPercent" />
+                <ScalarProperty Name="TotalDiscountAmount" ColumnName="TotalDiscountAmount" />
+                <ScalarProperty Name="ProductSerializedJson" ColumnName="ProductSerializedJson" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="InvoicesViews">
+            <EntityTypeMapping TypeName="CashExpertModel.InvoicesView">
+              <MappingFragment StoreEntitySet="InvoicesView">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="InvoiceName" ColumnName="InvoiceName" />
+                <ScalarProperty Name="UserFullName" ColumnName="UserFullName" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="Cancelled" ColumnName="Cancelled" />
+                <ScalarProperty Name="Suspended" ColumnName="Suspended" />
+                <ScalarProperty Name="AmountWithoutDiscount" ColumnName="AmountWithoutDiscount" />
+                <ScalarProperty Name="FinalAmount" ColumnName="FinalAmount" />
+                <ScalarProperty Name="ManualDiscountPercent" ColumnName="ManualDiscountPercent" />
+                <ScalarProperty Name="DiscountForAmount" ColumnName="DiscountForAmount" />
+                <ScalarProperty Name="CustomerDiscount" ColumnName="CustomerDiscount" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="PaidedAmount" ColumnName="PaidedAmount" />
+                <ScalarProperty Name="Exported" ColumnName="Exported" />
+                <ScalarProperty Name="Barcode" ColumnName="Barcode" />
+                <ScalarProperty Name="CustomerInitialBonus" ColumnName="CustomerInitialBonus" />
+                <ScalarProperty Name="CustomerBonus" ColumnName="CustomerBonus" />
+                <ScalarProperty Name="CashMachineID" ColumnName="CashMachineID" />
+                <ScalarProperty Name="TotalIncome" ColumnName="TotalIncome" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

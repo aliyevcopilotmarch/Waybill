@@ -1,0 +1,349 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B23A8B61-E4C1-4E66-89D0-9D375CA9386C}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>CashExpert.WindowsUI</RootNamespace>
+    <AssemblyName>Cash Expert</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>logo_free.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Costura, Version=1.6.1.0, Culture=neutral, PublicKeyToken=9919ef960d84173d, processorArchitecture=MSIL">
+      <HintPath>..\packages\Costura.Fody.1.6.1\lib\dotnet\Costura.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.BonusSkins.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Data.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Printing.v17.1.Core, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Utils.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraBars.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraEditors.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraGrid.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraLayout.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraPrinting.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Ninject, Version=3.3.4.0, Culture=neutral, PublicKeyToken=c7192dc5380945e7, processorArchitecture=MSIL">
+      <HintPath>..\packages\Ninject.3.3.4\lib\net45\Ninject.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="TxLicenseManager, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\TxLicenseManager.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsInput, Version=1.0.4.0, Culture=neutral, PublicKeyToken=9b287f7dc5073cad" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Commands\BaseCommand.cs" />
+    <Compile Include="Commands\InvoiceCommand\AddCustomerCommand.cs" />
+    <Compile Include="Commands\InvoiceCommand\AddManualDiscountCommand.cs" />
+    <Compile Include="Commands\InvoiceCommand\AddProductCommand.cs" />
+    <Compile Include="Commands\InvoiceCommand\AddShortcutProductCommand.cs" />
+    <Compile Include="Commands\InvoiceCommand\BarcodeScanCommand.cs" />
+    <Compile Include="Commands\InvoiceCommand\CalculateRemainderCommand.cs" />
+    <Compile Include="Commands\InvoiceCommand\CancelInvoiceCommand.cs" />
+    <Compile Include="Commands\InvoiceCommand\InvoiceCommandBase.cs" />
+    <Compile Include="Commands\InvoiceCommand\RecoverSuspendedInvoiceCommand.cs" />
+    <Compile Include="Commands\InvoiceCommand\SuspendInvoiceCommand.cs" />
+    <Compile Include="Commands\InvoiceCreationCommand\CreateReturnCommand.cs" />
+    <Compile Include="Commands\InvoiceCreationCommand\CreateSellingCommand.cs" />
+    <Compile Include="Commands\InvoiceCreationCommand\CreateInvoiceCommandBase.cs" />
+    <Compile Include="Commands\InvoiceCreationCommand\IInvoiceCreationListener.cs" />
+    <Compile Include="Commands\RowCommands\ChangePriceCommand.cs" />
+    <Compile Include="Commands\RowCommands\ChangeQuantityCommand.cs" />
+    <Compile Include="Commands\RowCommands\GiftRowCommand.cs" />
+    <Compile Include="Commands\RowCommands\RowCommandBase.cs" />
+    <Compile Include="Commands\RowCommands\RemoveProductCommand.cs" />
+    <Compile Include="Commands\UserCommands\CheckPriceCommand.cs" />
+    <Compile Include="Commands\UserCommands\CloseApplicationCommand.cs" />
+    <Compile Include="Commands\UserCommands\IConfigurationChangeListener.cs" />
+    <Compile Include="Commands\UserCommands\OpenRemoteViewerCommand.cs" />
+    <Compile Include="Commands\UserCommands\PrintLastInvoiceCommand.cs" />
+    <Compile Include="Commands\UserCommands\SessionReportCommand.cs" />
+    <Compile Include="Commands\UserCommands\ShowCustomersCommand.cs" />
+    <Compile Include="Commands\UserCommands\ShowSettingsCommand.cs" />
+    <Compile Include="Commands\UserCommands\UserCommandBase.cs" />
+    <Compile Include="Configuration\DbSettings.cs" />
+    <Compile Include="Controllers\InvoiceController.cs" />
+    <Compile Include="Controllers\RemainderCalculatorController.cs" />
+    <Compile Include="Controls\AdminTabs\UcDatabase.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\AdminTabs\UcDatabase.Designer.cs">
+      <DependentUpon>UcDatabase.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\AdminTabs\UcReportSettings.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\AdminTabs\UcReportSettings.Designer.cs">
+      <DependentUpon>UcReportSettings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\AdminTabs\UcSettingsBarcode.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\AdminTabs\UcSettingsBarcode.Designer.cs">
+      <DependentUpon>UcSettingsBarcode.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\AdminTabs\UcSettingsGeneral.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\AdminTabs\UcSettingsGeneral.Designer.cs">
+      <DependentUpon>UcSettingsGeneral.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\AdminTabs\UcSettingsInvoiceGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\AdminTabs\UcSettingsInvoiceGrid.Designer.cs">
+      <DependentUpon>UcSettingsInvoiceGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\AdminTabs\UcSettingsUI.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\AdminTabs\UcSettingsUI.Designer.cs">
+      <DependentUpon>UcSettingsUI.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\UcBase.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\UcBase.Designer.cs">
+      <DependentUpon>UcBase.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\UcBonusInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\UcBonusInfo.Designer.cs">
+      <DependentUpon>UcBonusInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\UcKeySelector.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\UcKeySelector.Designer.cs">
+      <DependentUpon>UcKeySelector.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormDbSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormDbSettings.Designer.cs">
+      <DependentUpon>FormDbSettings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormRecoverUnexpectedShutdown.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormRecoverUnexpectedShutdown.Designer.cs">
+      <DependentUpon>FormRecoverUnexpectedShutdown.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormRegistration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormRegistration.Designer.cs">
+      <DependentUpon>FormRegistration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Payment.cs" />
+    <Compile Include="Views\Abstract\IRemainderCalculatorView.cs" />
+    <Compile Include="Views\Invoice\FormCrudInvoiceTouch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Invoice\FormCrudInvoiceTouch.Designer.cs">
+      <DependentUpon>FormCrudInvoiceTouch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\RemainderCalculator\FormRemainderCalculatorTouch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\RemainderCalculator\FormRemainderCalculatorTouch.Designer.cs">
+      <DependentUpon>FormRemainderCalculatorTouch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\RemainderCalculator\FormRemainderCalculator.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\RemainderCalculator\FormRemainderCalculator.Designer.cs">
+      <DependentUpon>FormRemainderCalculator.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormSettings.Designer.cs">
+      <DependentUpon>FormSettings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Configuration\BarcodeSettings.cs" />
+    <Compile Include="Configuration\GeneralSettings.cs" />
+    <Compile Include="Configuration\InvoiceGridSettings.cs" />
+    <Compile Include="Configuration\ReportSettings.cs" />
+    <Compile Include="Configuration\Settings.cs" />
+    <Compile Include="Configuration\UISettings.cs" />
+    <Compile Include="Forms\FormStartScreem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormStartScreem.Designer.cs">
+      <DependentUpon>FormStartScreem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HelpersAndExtensions\ControlExtensions.cs" />
+    <Compile Include="HelpersAndExtensions\GridHelper.cs" />
+    <Compile Include="HelpersAndExtensions\InvoiceHelper.cs" />
+    <Compile Include="HelpersAndExtensions\LogHelper.cs" />
+    <Compile Include="HelpersAndExtensions\MenuHelper.cs" />
+    <Compile Include="Models\InvoiceDetailModel.cs" />
+    <Compile Include="Models\MenuConfig.cs" />
+    <Compile Include="Models\ShortcutKey.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Views\Abstract\IInvoiceView.cs" />
+    <Compile Include="Views\Invoice\FormCrudInvoice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Invoice\FormCrudInvoice.Designer.cs">
+      <DependentUpon>FormCrudInvoice.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Controls\AdminTabs\UcDatabase.resx">
+      <DependentUpon>UcDatabase.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\AdminTabs\UcReportSettings.resx">
+      <DependentUpon>UcReportSettings.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\AdminTabs\UcSettingsBarcode.resx">
+      <DependentUpon>UcSettingsBarcode.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\AdminTabs\UcSettingsGeneral.resx">
+      <DependentUpon>UcSettingsGeneral.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\AdminTabs\UcSettingsInvoiceGrid.resx">
+      <DependentUpon>UcSettingsInvoiceGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\AdminTabs\UcSettingsUI.resx">
+      <DependentUpon>UcSettingsUI.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\UcBonusInfo.resx">
+      <DependentUpon>UcBonusInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\UcKeySelector.resx">
+      <DependentUpon>UcKeySelector.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormDbSettings.resx">
+      <DependentUpon>FormDbSettings.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormRecoverUnexpectedShutdown.resx">
+      <DependentUpon>FormRecoverUnexpectedShutdown.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormRegistration.resx">
+      <DependentUpon>FormRegistration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Invoice\FormCrudInvoiceTouch.resx">
+      <DependentUpon>FormCrudInvoiceTouch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\RemainderCalculator\FormRemainderCalculatorTouch.resx">
+      <DependentUpon>FormRemainderCalculatorTouch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\RemainderCalculator\FormRemainderCalculator.resx">
+      <DependentUpon>FormRemainderCalculator.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormSettings.resx">
+      <DependentUpon>FormSettings.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormStartScreem.resx">
+      <DependentUpon>FormStartScreem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="Views\Invoice\FormCrudInvoice.resx">
+      <DependentUpon>FormCrudInvoice.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="Resources\LogoFont.ttf" />
+    <None Include="Resources\SFTransRobotics s.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CashExpert.CommonUI\CashExpert.CommonUI.csproj">
+      <Project>{755f0922-832c-4ebc-bc34-6fe5095e072d}</Project>
+      <Name>CashExpert.CommonUI</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CashExpert.Core\CashExpert.Core.csproj">
+      <Project>{8ebc62bc-eac1-46a2-b9de-f08740869f15}</Project>
+      <Name>CashExpert.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CashExpert.RemoteViewer\CashExpert.RemoteViewer.csproj">
+      <Project>{81d0d142-e378-4c29-81ec-13253a38501d}</Project>
+      <Name>CashExpert.RemoteViewer</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="FodyWeavers.xml" />
+    <Content Include="logo_free.ico" />
+    <Content Include="logo_trans.ico" />
+    <None Include="Resources\Ok-icon.png" />
+    <None Include="Resources\heart-icon.png" />
+    <None Include="Resources\Close-2-icon.png" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\Fody.2.0.0\build\dotnet\Fody.targets" Condition="Exists('..\packages\Fody.2.0.0\build\dotnet\Fody.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Fody.2.0.0\build\dotnet\Fody.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Fody.2.0.0\build\dotnet\Fody.targets'))" />
+    <Error Condition="!Exists('..\packages\Costura.Fody.1.6.1\build\dotnet\Costura.Fody.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Costura.Fody.1.6.1\build\dotnet\Costura.Fody.targets'))" />
+  </Target>
+  <Import Project="..\packages\Costura.Fody.1.6.1\build\dotnet\Costura.Fody.targets" Condition="Exists('..\packages\Costura.Fody.1.6.1\build\dotnet\Costura.Fody.targets')" />
+</Project>

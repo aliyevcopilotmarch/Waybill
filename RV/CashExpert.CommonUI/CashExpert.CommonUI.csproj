@@ -1,0 +1,434 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{755F0922-832C-4EBC-BC34-6FE5095E072D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CashExpert.CommonUI</RootNamespace>
+    <AssemblyName>CashExpert.CommonUI</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <LangVersion>8.0</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <LangVersion>8.0</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.Charts.v18.2.Core, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Data.v18.2, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Office.v18.2.Core, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Pdf.v18.2.Core, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.PivotGrid.v18.2.Core, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Printing.v18.2.Core, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.RichEdit.v18.2.Core, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.RichEdit.v18.2.Export, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Sparkline.v18.2.Core, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Utils.v18.2, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraBars.v18.2, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v18.2, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraEditors.v18.2, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraGauges.v18.2.Core, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraGrid.v18.2, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraLayout.v18.2, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraPrinting.v18.2, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.CodeParser.v18.2, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v18.2, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraVerticalGrid.v18.2, Version=18.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="Ninject, Version=3.3.4.0, Culture=neutral, PublicKeyToken=c7192dc5380945e7, processorArchitecture=MSIL">
+      <HintPath>..\packages\Ninject.3.3.4\lib\net45\Ninject.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="TableDependency, Version=7.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\SqlTableDependency.7.2.0\lib\TableDependency.dll</HintPath>
+    </Reference>
+    <Reference Include="TableDependency.SqlClient, Version=7.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\SqlTableDependency.7.2.0\lib\TableDependency.SqlClient.dll</HintPath>
+    </Reference>
+    <Reference Include="TableDependency.SqlClient.Where, Version=7.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\SqlTableDependency.7.2.0\lib\TableDependency.SqlClient.Where.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsInput">
+      <HintPath>..\..\..\..\Visual Studio 2015\Projects\Neutron\NeutronTouch2\bin\Debug\WindowsInput.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controllers\AuthenticationController.cs" />
+    <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\CustomerController.cs" />
+    <Compile Include="Controllers\DecimalInputController.cs" />
+    <Compile Include="Controllers\FastGoodSelectionController.cs" />
+    <Compile Include="Controllers\PriceCheckerController.cs" />
+    <Compile Include="Controllers\ProductListController.cs" />
+    <Compile Include="Controllers\SessionReportController.cs" />
+    <Compile Include="Controllers\StringInputController.cs" />
+    <Compile Include="Controllers\SuspendedInvoiceController.cs" />
+    <Compile Include="Controls\Gridview\XGridControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Gridview\XGridHandler.cs" />
+    <Compile Include="Controls\Gridview\XGridRegistration.cs" />
+    <Compile Include="Controls\Gridview\XGridView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\SimpleTwoTextButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\TouchControls\UcTouchBase.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\TouchControls\UcTouchBase.Designer.cs">
+      <DependentUpon>UcTouchBase.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\TouchControls\UcTouchKeyboardGeorgia.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\TouchControls\UcTouchKeyboardGeorgia.Designer.cs">
+      <DependentUpon>UcTouchKeyboardGeorgia.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\TouchControls\UcTouchKeyboard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\TouchControls\UcTouchKeyboard.Designer.cs">
+      <DependentUpon>UcTouchKeyboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\TouchControls\UcTouchNumpad.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\TouchControls\UcTouchNumpad.Designer.cs">
+      <DependentUpon>UcTouchNumpad.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\TouchControls\UcTouchUpDown.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\TouchControls\UcTouchUpDown.Designer.cs">
+      <DependentUpon>UcTouchUpDown.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\UcBarcodeControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\UcBarcodeControl.Designer.cs">
+      <DependentUpon>UcBarcodeControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\UCExport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\UCExport.designer.cs">
+      <DependentUpon>UCExport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\UcGridPrinter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\UcGridPrinter.Designer.cs">
+      <DependentUpon>UcGridPrinter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\UcSimpleBarcodeControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\UcSimpleBarcodeControl.Designer.cs">
+      <DependentUpon>UcSimpleBarcodeControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\UcToast.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\UcToast.Designer.cs">
+      <DependentUpon>UcToast.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormBase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormBase.Designer.cs">
+      <DependentUpon>FormBase.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormMovable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormMovable.Designer.cs">
+      <DependentUpon>FormMovable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormTool.Designer.cs">
+      <DependentUpon>FormTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Helpers\GridControlExtensions.cs" />
+    <Compile Include="Forms\Helpers\InvoiceExtensions.cs" />
+    <Compile Include="Localization\DevExpressAzeriLocalization.cs" />
+    <Compile Include="Localization\DevExpressGeorgiaLocalization.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Reporting\IReport.cs" />
+    <Compile Include="Reporting\StandartInvoiceReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reporting\StandartInvoiceReport.Designer.cs">
+      <DependentUpon>StandartInvoiceReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reporting\ZReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Views\Abstract\ICustomerListView.cs" />
+    <Compile Include="Views\Abstract\IDecimalInputView.cs" />
+    <Compile Include="Views\Abstract\IFastGoodSelectionView.cs" />
+    <Compile Include="Views\Abstract\IPriceCheckerView.cs" />
+    <Compile Include="Views\Abstract\IProductListView.cs" />
+    <Compile Include="Views\Abstract\ISessionReportView.cs" />
+    <Compile Include="Views\Abstract\IStringInputView.cs" />
+    <Compile Include="Views\Abstract\ISuspendedInvoiceView.cs" />
+    <Compile Include="Views\Abstract\IUserAuthenticationView.cs" />
+    <Compile Include="Views\Abstract\IView.cs" />
+    <Compile Include="Views\Customer\FormCustomerListTouch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Customer\FormCustomerListTouch.Designer.cs">
+      <DependentUpon>FormCustomerListTouch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Customer\FormCustomerList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Customer\FormCustomerList.Designer.cs">
+      <DependentUpon>FormCustomerList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\DecimalInput\FormDecimalInputTouch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\DecimalInput\FormDecimalInputTouch.Designer.cs">
+      <DependentUpon>FormDecimalInputTouch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\DecimalInput\FormDecimalInput.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\DecimalInput\FormDecimalInput.Designer.cs">
+      <DependentUpon>FormDecimalInput.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FastGoodSelection\FormFastGoodSelection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\FastGoodSelection\FormFastGoodSelection.Designer.cs">
+      <DependentUpon>FormFastGoodSelection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PriceChecker\FormPriceCheckerTouch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\PriceChecker\FormPriceCheckerTouch.Designer.cs">
+      <DependentUpon>FormPriceCheckerTouch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PriceChecker\FormPriceChecker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\PriceChecker\FormPriceChecker.Designer.cs">
+      <DependentUpon>FormPriceChecker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ProductList\FormProductListTouch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\ProductList\FormProductListTouch.Designer.cs">
+      <DependentUpon>FormProductListTouch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ProductList\FormProductList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\ProductList\FormProductList.Designer.cs">
+      <DependentUpon>FormProductList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SessionReport\FormSessionReportTouch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\SessionReport\FormSessionReportTouch.Designer.cs">
+      <DependentUpon>FormSessionReportTouch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SessionReport\FormSessionReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\SessionReport\FormSessionReport.Designer.cs">
+      <DependentUpon>FormSessionReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Shared\BaseView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Shared\BaseView.Designer.cs">
+      <DependentUpon>BaseView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Shared\ToolView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Shared\ToolView.Designer.cs">
+      <DependentUpon>ToolView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\StringInput\FormStringInputTouch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\StringInput\FormStringInputTouch.Designer.cs">
+      <DependentUpon>FormStringInputTouch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\StringInput\FormStringInput.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\StringInput\FormStringInput.Designer.cs">
+      <DependentUpon>FormStringInput.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SuspendedInvoice\FormSuspendedInvoicesTouch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\SuspendedInvoice\FormSuspendedInvoicesTouch.Designer.cs">
+      <DependentUpon>FormSuspendedInvoicesTouch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SuspendedInvoice\FormSuspendedInvoices.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\SuspendedInvoice\FormSuspendedInvoices.Designer.cs">
+      <DependentUpon>FormSuspendedInvoices.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\UserAuthentication\FormUserAuthenticationTouch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\UserAuthentication\FormUserAuthenticationTouch.Designer.cs">
+      <DependentUpon>FormUserAuthenticationTouch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\UserAuthentication\FormUserAuthentication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\UserAuthentication\FormUserAuthentication.Designer.cs">
+      <DependentUpon>FormUserAuthentication.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Controls\TouchControls\UcTouchKeyboardGeorgia.resx">
+      <DependentUpon>UcTouchKeyboardGeorgia.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\TouchControls\UcTouchKeyboard.resx">
+      <DependentUpon>UcTouchKeyboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\TouchControls\UcTouchNumpad.resx">
+      <DependentUpon>UcTouchNumpad.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\TouchControls\UcTouchUpDown.resx">
+      <DependentUpon>UcTouchUpDown.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\UcBarcodeControl.resx">
+      <DependentUpon>UcBarcodeControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\UCExport.resx">
+      <DependentUpon>UCExport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\UcGridPrinter.resx">
+      <DependentUpon>UcGridPrinter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\UcSimpleBarcodeControl.resx">
+      <DependentUpon>UcSimpleBarcodeControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\UcToast.resx">
+      <DependentUpon>UcToast.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormBase.resx">
+      <DependentUpon>FormBase.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormMovable.resx">
+      <DependentUpon>FormMovable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormTool.resx">
+      <DependentUpon>FormTool.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reporting\StandartInvoiceReport.resx">
+      <DependentUpon>StandartInvoiceReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reporting\ZReport.resx">
+      <DependentUpon>ZReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Customer\FormCustomerListTouch.resx">
+      <DependentUpon>FormCustomerListTouch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Customer\FormCustomerList.resx">
+      <DependentUpon>FormCustomerList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\DecimalInput\FormDecimalInputTouch.resx">
+      <DependentUpon>FormDecimalInputTouch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\DecimalInput\FormDecimalInput.resx">
+      <DependentUpon>FormDecimalInput.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\FastGoodSelection\FormFastGoodSelection.resx">
+      <DependentUpon>FormFastGoodSelection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\PriceChecker\FormPriceCheckerTouch.resx">
+      <DependentUpon>FormPriceCheckerTouch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\PriceChecker\FormPriceChecker.resx">
+      <DependentUpon>FormPriceChecker.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\ProductList\FormProductListTouch.resx">
+      <DependentUpon>FormProductListTouch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\ProductList\FormProductList.resx">
+      <DependentUpon>FormProductList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\SessionReport\FormSessionReportTouch.resx">
+      <DependentUpon>FormSessionReportTouch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\SessionReport\FormSessionReport.resx">
+      <DependentUpon>FormSessionReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Shared\BaseView.resx">
+      <DependentUpon>BaseView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Shared\ToolView.resx">
+      <DependentUpon>ToolView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\StringInput\FormStringInputTouch.resx">
+      <DependentUpon>FormStringInputTouch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\StringInput\FormStringInput.resx">
+      <DependentUpon>FormStringInput.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\SuspendedInvoice\FormSuspendedInvoicesTouch.resx">
+      <DependentUpon>FormSuspendedInvoicesTouch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\SuspendedInvoice\FormSuspendedInvoices.resx">
+      <DependentUpon>FormSuspendedInvoices.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\UserAuthentication\FormUserAuthenticationTouch.resx">
+      <DependentUpon>FormUserAuthenticationTouch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\UserAuthentication\FormUserAuthentication.resx">
+      <DependentUpon>FormUserAuthentication.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CashExpert.Core\CashExpert.Core.csproj">
+      <Project>{8ebc62bc-eac1-46a2-b9de-f08740869f15}</Project>
+      <Name>CashExpert.Core</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

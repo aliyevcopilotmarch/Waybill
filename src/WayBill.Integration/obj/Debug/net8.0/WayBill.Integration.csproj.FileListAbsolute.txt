@@ -1,0 +1,12 @@
+C:\Development\Projects\Waybill\src\WayBill.Integration\bin\Debug\net8.0\WayBill.Integration.deps.json
+C:\Development\Projects\Waybill\src\WayBill.Integration\bin\Debug\net8.0\WayBill.Integration.dll
+C:\Development\Projects\Waybill\src\WayBill.Integration\bin\Debug\net8.0\WayBill.Integration.pdb
+C:\Development\Projects\Waybill\src\WayBill.Integration\obj\Debug\net8.0\WayBill.Integration.csproj.AssemblyReference.cache
+C:\Development\Projects\Waybill\src\WayBill.Integration\obj\Debug\net8.0\WayBill.Integration.GeneratedMSBuildEditorConfig.editorconfig
+C:\Development\Projects\Waybill\src\WayBill.Integration\obj\Debug\net8.0\WayBill.Integration.AssemblyInfoInputs.cache
+C:\Development\Projects\Waybill\src\WayBill.Integration\obj\Debug\net8.0\WayBill.Integration.AssemblyInfo.cs
+C:\Development\Projects\Waybill\src\WayBill.Integration\obj\Debug\net8.0\WayBill.Integration.csproj.CoreCompileInputs.cache
+C:\Development\Projects\Waybill\src\WayBill.Integration\obj\Debug\net8.0\WayBill.Integration.dll
+C:\Development\Projects\Waybill\src\WayBill.Integration\obj\Debug\net8.0\refint\WayBill.Integration.dll
+C:\Development\Projects\Waybill\src\WayBill.Integration\obj\Debug\net8.0\WayBill.Integration.pdb
+C:\Development\Projects\Waybill\src\WayBill.Integration\obj\Debug\net8.0\ref\WayBill.Integration.dll
